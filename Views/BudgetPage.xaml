@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ExpenseTrackerApp.Views.BudgetPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Бюджет">
+    <Grid>
+        <Label Text="{Binding CurrentMonthTitle}"
+           FontSize="24"
+           FontAttributes="Bold"
+           HorizontalOptions="Center"
+           Margin="0, -5"
+           Padding="0"/>
+        
+        <CollectionView ItemsSource="{Binding Limits}" SelectionMode="None" Margin="15, 20, 0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                            Margin="16.6"
+                            Padding="15"
+                            Stroke="{AppThemeBinding Light={StaticResource LightGray}, Dark={StaticResource Gray500}}"
+                            StrokeThickness="1"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Category}" FontSize="18" FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                            <Label Text="{Binding DisplayText}" FontSize="16"
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}" />
+
+                            <ProgressBar Progress="{Binding Progress}"
+                                             ProgressColor="Orange"
+                                             HeightRequest="8"
+                                             Margin="0,4" 
+                                         BackgroundColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}"/>
+
+                            <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
+                                <Button Text="Изменить" FontSize="12" Padding="8,4"
+                                            Clicked="OnEditClicked"
+                                            CommandParameter="{Binding .}" />
+                                <Button Text="Удалить" FontSize="12" Padding="8,4"
+                                            BackgroundColor="Red"
+                                            TextColor="White"
+                                            Clicked="OnDeleteClicked"
+                                            CommandParameter="{Binding Category}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="+" 
+                    FontSize="28"
+                    CornerRadius="32"
+                    WidthRequest="64"
+                    HeightRequest="64"
+                    BackgroundColor="Purple"
+                    TextColor="White"
+                    HorizontalOptions="End"
+                    VerticalOptions="End"
+                    Margin="24"
+                    Clicked="OnAddClicked"/>
+    </Grid>
+</ContentPage>

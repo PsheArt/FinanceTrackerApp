@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ExpenseTrackerApp.Views.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ExpenseTrackerApp.Views"
+    Shell.FlyoutBehavior="Disabled">
+    <Shell.TitleView>
+        <HorizontalStackLayout 
+                Grid.Column="2"
+                Spacing="4"
+                VerticalOptions="Center">
+            <Label Text="🌓" 
+                       FontSize="16"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                       VerticalOptions="Center" />
+            <Switch x:Name="ThemeSwitch"
+                        VerticalOptions="Center"
+                        Toggled="OnThemeToggleClicked" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+    <TabBar>
+        <Tab Title="Расходы" Icon="expenses_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:ExpensesPage}" />
+        </Tab>
+
+        <Tab Title="Доходы" Icon="incomes_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:IncomesPage}" />
+        </Tab>
+
+        <Tab Title="Общее" Icon="summary_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:SummaryPage}" />
+        </Tab>
+
+        <Tab Title="Бюджет" Icon="budget.png">
+            <ShellContent ContentTemplate="{DataTemplate views:BudgetPage}" />
+        </Tab>
+        <Tab Title="Прогноз" Icon="forecast.png">
+            <ShellContent ContentTemplate="{DataTemplate views:ForecastPage}" />
+        </Tab>
+    </TabBar>
+</Shell>

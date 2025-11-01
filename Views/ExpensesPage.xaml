@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ExpenseTrackerApp.Views.ExpensesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Расходы">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Категории" Clicked="OnManageCategoriesClicked" />
+    </ContentPage.ToolbarItems>
+    <Grid>
+        <CollectionView ItemsSource="{Binding Expenses}" 
+                        SelectionMode="None"
+                        VerticalOptions="FillAndExpand">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Margin="16,6"
+                        Padding="16"
+                        Stroke="{AppThemeBinding Light={StaticResource LightGray}, Dark={StaticResource Gray500}}"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}"
+                        StrokeShape="RoundRectangle 12">
+
+                        <SwipeView>
+                            <SwipeView.LeftItems>
+                                <SwipeItems Mode="Reveal">
+                                    <SwipeItem Text="Удалить"
+                                               BackgroundColor="Red"
+                                               Invoked="OnDeleteExpenseInvoked"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <SwipeView.RightItems>
+                                <SwipeItems Mode="Reveal">
+                                    <SwipeItem Text="Изменить"
+                                               BackgroundColor="#4A90E2"
+                                               Invoked="OnEditExpenseInvoked"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Label Text="{Binding Amount, StringFormat='{0:F0} ₽'}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="Red"
+                                       VerticalOptions="Center" />
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding Category}" 
+                                           FontSize="16"
+                                           TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+                                    <Label Text="{Binding Date, StringFormat='{0:d}'}" 
+                                           FontSize="13"
+                                           TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}" />
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="+" 
+          FontSize="28"
+          CornerRadius="32"
+          WidthRequest="64"
+          HeightRequest="64"
+          BackgroundColor="Orange"
+          TextColor="White"
+          HorizontalOptions="End"
+          VerticalOptions="End"
+          Margin="24"
+          Clicked="OnAddExpenseClicked" />
+    </Grid>
+</ContentPage>

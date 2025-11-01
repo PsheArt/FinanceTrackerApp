@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ExpenseTrackerApp.Views.SummaryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:ExpenseTrackerApp.ViewModels"
+    Title="Общее">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Графики"  Clicked="OnShowChartsClicked" />
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Border
+                Stroke="{AppThemeBinding Light={StaticResource LightGray}, Dark={StaticResource Gray500}}"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                        <Label Text="Категория:" VerticalOptions="Center" />
+                        <Picker ItemsSource="{Binding AllCategories}"
+                                SelectedItem="{Binding SelectedCategory}"
+                                WidthRequest="200"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray100}}"/>
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="8">
+                        <Label Text="Дата с:" Grid.Column="0" VerticalOptions="Center" />
+                        <DatePicker Date="{Binding StartDate}" Grid.Column="1" />
+
+                        <Label Text="по:" Grid.Column="2" VerticalOptions="Center" HorizontalOptions="End" />
+
+                        <DatePicker Date="{Binding EndDate}" Grid.Column="3" />
+
+                        <Button Text="✕" 
+                                Grid.Column="4"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                CornerRadius="18"
+                                BackgroundColor="Transparent"
+                                TextColor="Gray"
+                                Clicked="OnResetFilterClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <VerticalStackLayout IsVisible="{Binding IsCustomDateRange, Converter={StaticResource InvertedBoolConverter}}">
+                <Border Padding="16"   StrokeShape="RoundRectangle 12"  BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Сегодня" FontAttributes="Bold" FontSize="18" />
+                        <Label Text="{Binding Summary.Today}" FontSize="24" HorizontalOptions="Center" TextColor="{Binding Summary.Today, Converter={StaticResource BalanceToColorConverter}}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="16" StrokeShape="RoundRectangle 12"  BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Эта неделя" FontAttributes="Bold" FontSize="18" />
+                        <Label Text="{Binding Summary.Week}" FontSize="24" HorizontalOptions="Center" TextColor="{Binding Summary.Week, Converter={StaticResource BalanceToColorConverter}}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Этот месяц" FontAttributes="Bold" FontSize="18" />
+                        <Label Text="{Binding Summary.Month}" FontSize="24" HorizontalOptions="Center" TextColor="{Binding Summary.Month, Converter={StaticResource BalanceToColorConverter}}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border  Padding="16" StrokeShape="RoundRectangle 12"  BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Этот год" FontAttributes="Bold" FontSize="18" />
+                        <Label Text="{Binding Summary.Year}" FontSize="24" HorizontalOptions="Center" TextColor="{Binding Summary.Year, Converter={StaticResource BalanceToColorConverter}}"/>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+            <Border IsVisible="{Binding IsCustomDateRange}" Stroke="{AppThemeBinding Light={StaticResource LightGray}, Dark={StaticResource Gray500}}" StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">    
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding Summary.CustomPeriodTitle}" FontSize="18" FontAttributes="Bold"
+               TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+                    <Label Text="{Binding Summary.CustomPeriod}" FontSize="28" HorizontalOptions="Center"
+               TextColor="{Binding Summary.CustomPeriod, Converter={StaticResource BalanceToColorConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Stroke="{AppThemeBinding Light={StaticResource LightGray}, Dark={StaticResource Gray500}}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="За всё время" FontSize="18" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+                    <Label Text="{Binding Summary.AllTime}" FontSize="28" HorizontalOptions="Center"
+                           TextColor="{Binding Summary.AllTime, Converter={StaticResource BalanceToColorConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Экспорт в CSV" Clicked="OnExportCsvClicked" HorizontalOptions="Center" Margin="0,20" BackgroundColor="LightBlue" TextColor="Black" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
